@@ -9,19 +9,19 @@
 <style>
 :root {
   --bg:       #ffffff;
-  --surface:  rgba(255,255,255,.93);
-  --surface2: rgba(243,243,243,.95);
+  --surface:  #ffffff;
+  --surface2: #ffffff;
   --border:   #d4d4d4;
   --text:     #0a0a0a;
-  --muted:    #5b6470;
-  --amber:    #b8740a;
-  --rust:     #c0492b;
-  --sage:     #2f8f5f;
-  --sky:      #1f7fc4;
-  --violet:   #6f55b0;
-  --danger:   #c62d2d;
+  --muted:    #555555;
+  --amber:    #d9480f;
+  --rust:     #c92a2a;
+  --sage:     #0e7490;
+  --sky:      #5a79c8;
+  --violet:   #3c339a;
+  --danger:   #c01048;
   --ink:      #0a0a0a;
-  --accent:   #b3261e;
+  --accent:   #d9480f;
   --mono:     'JetBrains Mono', ui-monospace, monospace;
   --serif:    'Space Grotesk', system-ui, sans-serif;
   --sans:     'Space Grotesk', system-ui, sans-serif;
@@ -64,7 +64,7 @@ header {
   position: absolute;
   top: -120px; right: -80px;
   width: 500px; height: 500px;
-  background: radial-gradient(circle, rgba(232,168,56,0.06) 0%, transparent 70%);
+  background: radial-gradient(circle, rgba(217,72,15,0.06) 0%, transparent 70%);
   pointer-events: none;
 }
 
@@ -484,9 +484,9 @@ main {
   white-space: nowrap;
 }
 
-.status-pill.open    { background: rgba(79,168,122,0.15); color: var(--sage); border: 1px solid rgba(79,168,122,0.3); }
-.status-pill.partial { background: rgba(232,168,56,0.12); color: var(--amber); border: 1px solid rgba(232,168,56,0.3); }
-.status-pill.closed  { background: rgba(217,79,79,0.12);  color: var(--danger); border: 1px solid rgba(217,79,79,0.3); }
+.status-pill.open    { background: rgba(14,116,144,0.15); color: var(--sage); border: 1px solid rgba(14,116,144,0.3); }
+.status-pill.partial { background: rgba(217,72,15,0.12); color: var(--amber); border: 1px solid rgba(217,72,15,0.3); }
+.status-pill.closed  { background: rgba(192,16,72,0.12);  color: var(--danger); border: 1px solid rgba(192,16,72,0.3); }
 
 /* ─── STRANIERI PANEL ─── */
 .compare-wrap {
@@ -651,45 +651,72 @@ footer {
   h1 { font-size: 28px; }
 }
 
-/* ─── RESTYLE: bianco, inchiostro nero, rete dinamica ─── */
+/* ─── RESTYLE: bianco e nero, testi e numeri a colori ─── */
 html { color-scheme: light; scroll-padding-top: 56px; }
 body { background: #fff; color: var(--ink); }
 body::before { display: none; }
 #net { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
-#bar { position: fixed; left: 0; top: 0; height: 3px; width: 0; background: var(--accent); z-index: 30; }
-.topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 1.3rem; padding: .7rem 48px; background: rgba(255,255,255,.88); backdrop-filter: blur(8px); border-bottom: 1px solid var(--ink); overflow-x: auto; white-space: nowrap; font: 500 12px/1 var(--mono); }
-.topbar b { margin-right: auto; font-weight: 700; font-size: 13px; }
+#bar { position: fixed; left: 0; top: 0; height: 3px; width: 0; background: var(--ink); z-index: 30; }
+.topbar { position: sticky; top: 0; z-index: 20; display: flex; align-items: center; gap: 1.3rem; padding: .7rem 48px; background: rgba(255,255,255,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--ink); overflow-x: auto; white-space: nowrap; font: 500 12px/1 var(--mono); }
+.topbar b { margin-right: auto; font-weight: 700; font-size: 13px; color: var(--violet); }
 .topbar a { color: var(--ink); text-decoration: none; max-width: 17ch; overflow: hidden; text-overflow: ellipsis; flex: none; padding: 3px 2px; }
 .topbar a:hover { background: var(--ink); color: #fff; }
 header, main, footer { position: relative; z-index: 1; }
 header { border-bottom: 1px solid var(--ink); }
 .header-glow { display: none; }
-.logo { display: block; width: 76px; height: 76px; margin-bottom: 24px; border: 1px solid var(--ink); padding: 3px; background: #fff; }
-.header-line { background: var(--ink); height: 3px; width: 56px; }
-.header-eyebrow { color: var(--ink); letter-spacing: .5px; text-transform: none; font-size: 13px; }
-.header-eyebrow::before { content: "// "; color: var(--accent); }
+.logo { display: block; width: clamp(130px,16vw,200px); height: auto; aspect-ratio: 1; margin-bottom: 26px; border: 1px solid var(--ink); padding: 5px; background: #fff; box-shadow: 6px 6px 0 var(--ink); }
+@media (min-width: 1100px) { .logo { position: absolute; right: 48px; top: 120px; margin: 0; } }
+.header-line { background: var(--ink); height: 4px; width: 84px; }
+.header-eyebrow { color: var(--violet); letter-spacing: .5px; text-transform: none; font-size: 13px; font-weight: 700; }
+.header-eyebrow::before { content: "// "; color: var(--amber); }
 h1 { font-weight: 700; letter-spacing: -.035em; color: var(--ink); max-width: 780px; }
-h1::after { content: ""; display: inline-block; width: .5em; height: .82em; margin-left: .14em; background: var(--accent); vertical-align: -.04em; animation: cur 1s steps(1) infinite; }
+h1::after { content: ""; display: inline-block; width: .5em; height: .82em; margin-left: .14em; background: var(--amber); vertical-align: -.04em; animation: cur 1s steps(1) infinite; }
 @keyframes cur { 50% { opacity: 0; } }
 h1 em { font-style: normal; }
-.header-desc { color: #333; }
-.tag { border-color: var(--ink); color: var(--ink); border-radius: 0; }
+.header-desc { color: #222; }
+.tag:empty { display: none; }
+.tag { border-color: var(--ink); color: var(--ink); background: #fff; border-radius: 0; }
 .tag.active { background: var(--ink); color: #fff; }
-.update-badge { color: #333; }
-.section-num { color: var(--accent); }
+.update-badge { color: #222; }
+.section-num { color: var(--amber); font-weight: 700; }
 .section-title { color: var(--ink); letter-spacing: -.025em; }
-.section-rule { background: var(--ink); }
+.section-rule { height: 2px; background: var(--ink); }
 .kpi-strip { background: var(--ink); border-color: var(--ink); }
-.card { border-color: var(--ink); border-radius: 0; }
-.card-title { color: var(--ink); }
-.card-title::before { background: var(--accent); }
-.district { transition: transform .18s, box-shadow .18s; }
+.kpi { background: #fff; }
+.kpi:hover { background: #f2f2f2; }
+.kpi::after { display: none; }
+.card { background: #fff; border: 1px solid var(--ink); border-radius: 0; }
+.card-title { color: var(--violet); font-weight: 700; }
+.card-title::before { width: 7px; height: 7px; border-radius: 0; background: var(--amber); }
+.district, .hosp-stat { background: #fff; border: 1px solid var(--ink); }
+.district { border-left: 1px solid var(--ink); transition: transform .18s, box-shadow .18s; }
+.district.parma, .district.fidenza, .district.sudest, .district.valli { border-left-color: var(--ink); }
+.district.parma .district-name { color: var(--amber); }
+.district.fidenza .district-name { color: var(--sage); }
+.district.sudest .district-name { color: var(--sky); }
+.district.valli .district-name { color: var(--violet); }
 .district:hover { transform: translate(-3px,-3px); box-shadow: 5px 5px 0 var(--ink); }
-footer { border-top: 1px solid var(--ink); background: rgba(255,255,255,.94); }
+.hosp-val { color: var(--amber); }
+.hosp-stat:nth-child(5n+2) .hosp-val { color: var(--rust); }
+.hosp-stat:nth-child(5n+3) .hosp-val { color: var(--sky); }
+.hosp-stat:nth-child(5n+4) .hosp-val { color: var(--sage); }
+.hosp-stat:nth-child(5n+5) .hosp-val { color: var(--violet); }
+.status-pill { background: #fff !important; border: 1px solid currentColor !important; }
+.refs { padding-top: 12px; }
+.refs-list { list-style: none; display: grid; gap: 12px; counter-reset: r; }
+.refs-list li { counter-increment: r; position: relative; background: #fff; border: 1px solid var(--ink); padding: 14px 18px 14px 58px; font-size: 13px; line-height: 1.6; }
+.refs-list li::before { content: counter(r); position: absolute; left: 18px; top: 11px; font: 700 22px/1 var(--mono); color: var(--c); }
+.refs-list a { color: var(--ink); text-decoration-color: var(--amber); text-underline-offset: 3px; overflow-wrap: anywhere; }
+.refs-list a:hover { background: var(--ink); color: #fff; }
+.refs-site { margin-top: 20px; font: 500 13px/1.5 var(--mono); }
+.refs-site a { color: var(--violet); text-decoration-color: var(--amber); text-underline-offset: 3px; font-weight: 700; }
+footer { border-top: 1px solid var(--ink); background: #fff; }
 .footer-left { font-style: normal; font-weight: 500; color: var(--ink); }
-.footer-right a { color: var(--ink); text-decoration-color: var(--accent); }
-body .osm { --osm-fg: #0a0a0a; --osm-bg: #f3f3f3; --osm-card: rgba(255,255,255,.92); font-family: var(--sans); }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.footer-right a { color: var(--violet); text-decoration-color: var(--amber); }
+body .osm { --osm-fg: #0a0a0a; --osm-bg: #f3f3f3; --osm-card: #fff; font-family: var(--sans); }
+body .cty button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+body .cty .cty-info { border-color: var(--ink); }
+:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
 @media (max-width: 900px) { .topbar { padding-left: 24px; padding-right: 24px; } }
 @media (prefers-reduced-motion: reduce) { h1::after { animation: none; } html { scroll-behavior: auto; } }
 </style>
@@ -709,14 +736,20 @@ body .osm { --osm-fg: #0a0a0a; --osm-bg: #f3f3f3; --osm-card: rgba(255,255,255,.
   <div class="header-eyebrow">Osservatorio Dati Aperti</div>
   <div class="header-line"></div>
   <h1>Salute Mentale<br>nella Provincia di Parma</h1>
-  <p class="header-desc">Dashboard di monitoraggio degli indicatori di salute mentale sul territorio. Dati aggregati da DAISM-DP AUSL Parma, SISM Regione Emilia-Romagna, ISTAT e fonti pubbliche. Dati assenti sono stati simulati con dati sintetici a scopo dimostrativo nelle mappe 3D. Aggiornamento annuale.</p>
+  <p class="header-desc">Dashboard di monitoraggio degli indicatori di salute mentale sul territorio. 
+	  <br>Dati aggregati da DAISM-DP AUSL Parma, SISM Regione Emilia-Romagna, ISTAT e fonti pubbliche. 
+	  <br>Dati assenti sono stati simulati con dati sintetici a scopo dimostrativo nelle mappe 3D. 
+	  <br>Aggiornamento annuale.</p>
   <div class="header-tags">
-    <span class="tag active">Aprile 2026</span>
+    <span class="tag active">Dati aggiornati a aprile 2026</span>
     <span class="tag">Federico Monaco PhD</span>
     <span class="tag"></span>
     <span class="tag"></span>
     <span class="tag">Open Data</span>
-    <span class="tag">Mental Health</span>
+    <span class="tag">Digital Health Earth</span>
+	  <span class="tag">Mental Health</span>
+	  <span class="tag">Neogeography</span>
+	  <span class="tag">Parma Italy</span>
   </div>
 </header>
 
@@ -955,7 +988,7 @@ const $=id=>document.getElementById('osm-'+id);
 const R=Math.cos(44.7*Math.PI/180)*111.32,K=110.57;
 const pr=(lo,la)=>[(lo-9.95)*R,-(la-44.7)*K];
 const poly=[[9.76,45.00],[9.98,45.03],[10.2,44.97],[10.4,44.94],[10.52,44.88],[10.50,44.72],[10.46,44.56],[10.36,44.42],[10.15,44.40],[9.95,44.37],[9.70,44.38],[9.50,44.40],[9.38,44.47],[9.48,44.60],[9.62,44.66],[9.70,44.78],[9.68,44.92]].map(p=>pr(p[0],p[1]));
-const DS=[[0xe8743b,pr(10.33,44.80)],[0x4aa3df,pr(10.05,44.87)],[0x9b6bd6,pr(10.30,44.57)],[0x3fb27f,pr(9.65,44.52)]];
+const DS=[[0xd9480f,pr(10.33,44.80)],[0x5a79c8,pr(10.05,44.87)],[0x3c339a,pr(10.30,44.57)],[0x0e7490,pr(9.65,44.52)]];
 function inside(x,z){let c=false;for(let i=0,j=poly.length-1;i<poly.length;j=i++){const[a,b]=poly[i],[d,e]=poly[j];if((b>z)!=(e>z)&&x<(d-a)*(z-b)/(e-b)+a)c=!c}return c}
 
 const cv=$('c'),wrap=$('wrap');
@@ -983,7 +1016,7 @@ function sprite(t,w){
 const towns=new THREE.Group();scene.add(towns);
 [['Parma',10.33,44.80],['Fidenza',10.06,44.87],['Langhirano',10.26,44.61],['Fornovo',10.10,44.70],['Borgotaro',9.78,44.49],['Busseto',10.04,44.98]].forEach(t=>{const[x,z]=pr(t[1],t[2]);const s=sprite(t[0],11);s.position.set(x,2.5,z+4);towns.add(s)});
 
-const PAL=['#e8743b','#4aa3df','#f2c230','#9b6bd6','#3fb27f','#d9534f','#2ec4b6','#ff8fab'];
+const PAL=['#d9480f','#5a79c8','#f08c00','#3c339a','#0e7490','#c92a2a','#5fb7cf','#c01048'];
 let rows=[],cats=[],off=new Set(),scaleMode='sq',spikes=new THREE.Group(),picks=[],showLab=true;scene.add(spikes);
 
 function parse(t){
@@ -1061,6 +1094,302 @@ else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.co
 </script>
 </section>
 <!-- ===== FINE BLOCCO ===== -->
+<!-- ===== ODASM · Città 3D (un edificio per indicatore) · INCOLLA DOVE VUOI NELLA PAGINA ===== -->
+<!-- Suggerimento: subito prima di <!-- CSM PER DISTRETTO --> -->
+<!-- Autonomo: stili con prefisso .cty, id con prefisso cty-, three.js caricato da solo se non presente. -->
+<section class="cty" id="cty-root">
+<style>
+.cty{--c-fg:var(--text,#e8e2d6);--c-card:var(--surface,#161b22);--c-mut:var(--muted,#7a8694);--c-line:var(--border,#2a3340);margin:40px 0;color:var(--c-fg);font:14px/1.5 var(--sans,system-ui,sans-serif)}
+.cty *{box-sizing:border-box}
+.cty h3{font-family:var(--serif,Georgia,serif);font-size:22px;margin:0 0 4px}
+.cty .cty-sub{color:var(--c-mut);margin:0 0 14px;font-size:13px}
+.cty .cty-wrap{position:relative;height:62vh;min-height:360px;border:1px solid var(--c-line);border-radius:6px;overflow:hidden;background:linear-gradient(#fbfbfb,#e8e8e8)}
+.cty canvas{display:block;width:100%;height:100%;touch-action:none;cursor:grab}
+.cty .cty-bar{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}
+.cty button{font:inherit;font-size:12px;padding:5px 12px;border-radius:999px;border:1px solid var(--c-line);background:var(--c-card);color:var(--c-fg);cursor:pointer}
+.cty button.on{background:var(--amber,#e8a838);border-color:var(--amber,#e8a838);color:#14100a}
+.cty .cty-info{min-height:3.4em;padding:10px 12px;border:1px solid var(--c-line);background:var(--c-card);border-radius:6px;font-size:13px}
+.cty .cty-n{color:var(--c-mut);font-size:12px;margin-top:8px}
+.cty .cty-fb{padding:16px}
+.cty table{border-collapse:collapse;width:100%;font-size:12px;margin-top:8px}
+.cty td,.cty th{border-bottom:1px solid var(--c-line);padding:4px 8px;text-align:left}
+</style>
+
+<h3>Benvenuti a Odasmia la città dei dati — un edificio per indicatore</h3>
+<p class="cty-sub">Ogni edificio è un indicatore della dashboard e l'altezza ne è il valore. Trascina per ruotare, rotella o pizzica per lo zoom, tocca un edificio (o il gatto Odetta) per i dettagli.</p>
+<div class="cty-bar" id="cty-views"></div>
+<div class="cty-wrap" id="cty-wrap"><canvas id="cty-c"></canvas></div>
+<div class="cty-bar">
+  <span style="color:var(--c-mut)">Scala altezza:</span>
+  <button id="cty-sq" class="on">Radice</button>
+  <button id="cty-li">Lineare</button>
+  <button id="cty-lab" class="on">Etichette</button>
+  <button id="cty-play">🐾 Dai da mangiare a Odetta</button>
+</div>
+<div class="cty-info" id="cty-info">Tocca un edificio per vedere i dettagli nella legenda e comprendere meglio i dati disponibili.</div>
+<p class="cty-n" id="cty-note"></p>
+
+<script>
+(function(){
+function start(){
+const $=id=>document.getElementById('cty-'+id);
+const AM='#d9480f',RU='#c92a2a',SA='#0e7490',SK='#5a79c8',VI='#3c339a',MU='#555555';
+const U=17634; /* utenti in carico 2024 (KPI della dashboard) */
+
+/* ---- DATI: copiati dai grafici della dashboard. Modificali qui. ---- */
+const dg=(l,f,p,d,c)=>({l:l,f:f,v:Math.round(p/100*U),c:c,est:1,x:p+'% degli utenti in carico',
+  parts:d==null?null:[['Donne',d,VI],['Uomini',Math.round((100-d)*10)/10,SK]]});
+const VIEWS=[
+ {name:'Trend 2020–24',unit:'utenti in carico',cols:5,
+  note:'Utenti in carico 2020–2024: Psichiatria adulti (SMA) nella fila davanti, Dipendenze (DP) dietro.',
+  items:[
+   {l:'SMA 2020',f:'Psichiatria adulti (SMA) · 2020',v:14820,c:AM},{l:'SMA 2021',f:'Psichiatria adulti (SMA) · 2021',v:15340,c:AM},
+   {l:'SMA 2022',f:'Psichiatria adulti (SMA) · 2022',v:17060,c:AM},{l:'SMA 2023',f:'Psichiatria adulti (SMA) · 2023',v:17418,c:AM},
+   {l:'SMA 2024',f:'Psichiatria adulti (SMA) · 2024',v:17634,c:AM},
+   {l:'DP 2020',f:'Dipendenze (DP) · 2020',v:3200,c:SA},{l:'DP 2021',f:'Dipendenze (DP) · 2021',v:3380,c:SA},
+   {l:'DP 2022',f:'Dipendenze (DP) · 2022',v:3510,c:SA},{l:'DP 2023',f:'Dipendenze (DP) · 2023',v:3620,c:SA},
+   {l:'DP 2024',f:'Dipendenze (DP) · 2024',v:3780,c:SA}]},
+ {name:'Diagnosi 2024',unit:'persone (stima)',cols:4,
+  note:'La dashboard riporta percentuali: l\'altezza è una stima (% × 17.634 utenti in carico). I piani indicano il genere (donne viola, uomini azzurro); per «Altro / NAS» non ci sono dati di genere.',
+  items:[
+   dg('Schizofrenia','Schizofrenia e disturbi correlati',24.5,38,AM),
+   dg('Bipolare','Disturbo bipolare',17.1,49,VI),
+   dg('Personalità','Disturbi della personalità',14.0,58,SK),
+   dg('Depressivi','Disturbi depressivi',11.2,66.7,SA),
+   dg('Sostanze','Disturbi da uso di sostanze',8.8,32,MU),
+   dg('DCA','Disturbi dell\'alimentazione (DCA)',6.3,94,RU),
+   dg('Altro / NAS','Altro / NAS',18.1,null,'#5b6572')]},
+ {name:'Ospedale 2024',unit:'nel 2024',cols:5,
+  note:'Report DAISM-DP 2024, Ospedale Maggiore. Per i TSO la dashboard indica «>100»: qui è usato 100.',
+  items:[
+   {l:'Ricoveri',f:'Ricoveri psichiatrici (SPDC)',v:542,c:SA},
+   {l:'TSO',f:'Trattamenti Sanitari Obbligatori',v:100,c:SK,x:'La dashboard riporta «>100»: usato 100.'},
+   {l:'Consulenze PS',f:'Consulenze Pronto Soccorso',v:1780,c:AM},
+   {l:'Consulenze reparti',f:'Consulenze reparti',v:925,c:RU},
+   {l:'Consulenze minori',f:'Consulenze minori',v:95,c:VI}]},
+ {name:'Rete servizi',unit:'strutture / punti',cols:3,
+  note:'Rete DAISM-DP. I «totali» includono i singoli servizi: non vanno sommati agli altri edifici.',
+  items:[
+   {l:'Ambulatoriali (tot.)',f:'Punti ambulatoriali totali',v:41,c:AM},
+   {l:'CSM adulti',f:'CSM adulti (SMA)',v:4,c:AM},
+   {l:'Ambulatori NPIA',f:'Ambulatori NPIA',v:12,c:SA},
+   {l:'Ambulatori Dipendenze',f:'Ambulatori Dipendenze',v:11,c:RU},
+   {l:'Residenze (tot.)',f:'Residenze totali',v:22,c:SK},
+   {l:'Residenze SMA',f:'Residenze SMA',v:18,c:SK}]}
+];
+
+const cv=$('c'),wrap=$('wrap'),info=$('info');
+function fallback(){
+  let h='<div class="cty-fb"><p>WebGL non è disponibile in questo browser: ecco gli stessi dati in tabella.</p>';
+  VIEWS.forEach(v=>{h+='<table><tr><th colspan="2">'+v.name+' · '+v.unit+'</th></tr>'+v.items.map(i=>'<tr><td>'+i.f+'</td><td>'+i.v.toLocaleString('it-IT')+'</td></tr>').join('')+'</table>'});
+  wrap.style.height='auto';wrap.innerHTML=h+'</div>';
+}
+let ren;
+try{ren=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true})}catch(e){fallback();return}
+ren.setPixelRatio(Math.min(devicePixelRatio,2));
+const scene=new THREE.Scene(),cam=new THREE.PerspectiveCamera(40,1,1,900);
+scene.add(new THREE.AmbientLight(0xffffff,.75));
+const dl=new THREE.DirectionalLight(0xffffff,.85);dl.position.set(-50,100,40);scene.add(dl);
+scene.add(new THREE.GridHelper(260,52,0xb9b9b9,0xdcdcdc));
+
+/* texture finestre */
+const wc=document.createElement('canvas');wc.width=wc.height=64;
+(function(g){g.fillStyle='#fff';g.fillRect(0,0,64,64);g.fillStyle='rgba(0,0,0,.3)';for(let y=5;y<64;y+=16)for(let x=5;x<64;x+=16)g.fillRect(x,y,9,10)})(wc.getContext('2d'));
+function mat(c,h){const t=new THREE.CanvasTexture(wc);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.repeat.set(1,Math.max(1,h/7));return new THREE.MeshLambertMaterial({color:c,map:t})}
+function roof(c){return new THREE.MeshLambertMaterial({color:c})}
+function free(o){o.traverse(m=>{if(m.geometry)m.geometry.dispose();if(m.material)[].concat(m.material).forEach(x=>{if(x.map)x.map.dispose();x.dispose()})})}
+function sprite(t,w){
+  const c=document.createElement('canvas');c.width=460;c.height=64;const g=c.getContext('2d');
+  g.font='bold 26px system-ui,sans-serif';g.textAlign='center';g.lineWidth=6;g.strokeStyle='rgba(255,255,255,.95)';g.strokeText(t,230,40);g.fillStyle='#0a0a0a';g.fillText(t,230,40);
+  const s=new THREE.Sprite(new THREE.SpriteMaterial({map:new THREE.CanvasTexture(c),depthTest:false,transparent:true}));s.scale.set(w,w*64/460,1);return s;
+}
+
+/* ---- il gatto (originale, low-poly): siede sul palazzo più alto ---- */
+const cat=new THREE.Group(),catM=[];
+const parts=(function(){
+  const fur=0x151515,dk=0x2b2b2b,lt=0xffffff,pk=0xf08a9c;
+  const b=(w,h,d,c,x,y,z,p)=>{const m=new THREE.Mesh(new THREE.BoxGeometry(w,h,d),new THREE.MeshLambertMaterial({color:c}));m.position.set(x,y,z);(p||cat).add(m);m.userData={cat:1};catM.push(m);return m};
+  b(2.4,2,3.2,fur,0,1.5,0);b(2.4,.8,1.4,fur,0,.4,-.9);
+  b(.7,.7,.7,lt,-.6,.35,1.3);b(.7,.7,.7,lt,.6,.35,1.3);
+  const head=b(2.2,1.8,1.8,fur,0,3.2,1.2);
+  [-.7,.7].forEach(s=>{const m=new THREE.Mesh(new THREE.ConeGeometry(.65,1.1,4),new THREE.MeshLambertMaterial({color:fur}));m.position.set(s,4.5,1.2);m.rotation.y=Math.PI/4;m.userData={cat:1};cat.add(m);catM.push(m)});
+  b(.32,.4,.1,0x5fb7cf,-.55,3.3,2.12);b(.32,.4,.1,0x5fb7cf,.55,3.3,2.12);b(.35,.25,.1,pk,0,2.9,2.12);
+  const tail=new THREE.Group();tail.position.set(0,1.1,-1.6);cat.add(tail);b(.5,2.8,.5,dk,0,1.4,0,tail);
+  return{head:head,tail:tail};
+})();
+cat.rotation.order='YXZ';cat.scale.setScalar(1.15);cat.rotation.y=.35;scene.add(cat);
+/* ciotola */
+const bowl=new THREE.Group();
+(function(){
+  const mk=(g,c,y)=>{const m=new THREE.Mesh(g,new THREE.MeshLambertMaterial({color:c}));m.position.y=y;bowl.add(m)};
+  mk(new THREE.CylinderGeometry(2.3,1.6,1.3,18),0x3c339a,.65);mk(new THREE.CylinderGeometry(1.95,1.95,.2,18),0xd9480f,1.2);
+  for(let i=0;i<7;i++){const k=new THREE.Mesh(new THREE.BoxGeometry(.5,.4,.5),new THREE.MeshLambertMaterial({color:0xd9480f}));k.position.set(Math.cos(i*2.4)*1.1,1.45,Math.sin(i*2.4)*1.1);bowl.add(k)}
+})();
+scene.add(bowl);
+
+/* ---- costruzione città ---- */
+let view=VIEWS[0],scaleMode='sq',showLab=true,grow=0,gs=[],labs=[],picks=[],tall=null;
+const bld=new THREE.Group();scene.add(bld);
+function build(){
+  stopPlay();clearDebris();
+  while(bld.children.length){const o=bld.children[0];bld.remove(o);free(o)}
+  gs=[];labs=[];bl=[];picks=catM.slice();tall=null;
+  const it=view.items,cols=view.cols,rows=rowsOf(view),W=7,H0=40;
+  const mx=Math.max.apply(null,it.map(i=>i.v));
+  it.forEach((o,i)=>{
+    const f=scaleMode==='sq'?Math.sqrt(o.v/mx):o.v/mx,H=Math.max(1.5,H0*f);
+    const x=((i%cols)-(cols-1)/2)*G,z=(Math.floor(i/cols)-(rows-1)/2)*G;
+    const g=new THREE.Group();g.position.set(x,0,z);
+    const ps=o.parts||[['',100,o.c]];let y=0;const ms=[],pi=[];
+    ps.forEach(p=>{
+      const h=H*p[1]/100,m=mat(p[2],h);
+      const mesh=new THREE.Mesh(new THREE.BoxGeometry(W,h,W),[m,m,roof(p[2]),roof(p[2]),m,m]);
+      mesh.position.y=y+h/2;mesh.userData={o:o,p:p};g.add(mesh);picks.push(mesh);ms.push(mesh);pi.push({y:y,h:h,c:p[2]});y+=h;
+    });
+    bld.add(g);gs.push(g);
+    const s=sprite(o.l+' · '+o.v.toLocaleString('it-IT'),22);s.userData={H:H};s.visible=showLab;bld.add(s);labs.push(s);
+    s.position.set(x,H+3,z);bl.push({g:g,lab:s,o:o,x:x,z:z,H:H,c:i%cols,r:Math.floor(i/cols),meshes:ms,parts:pi,dead:false});
+    if(!tall||o.v>tall.o.v)tall={o:o,x:x,z:z,H:H};
+  });
+  const bp=nodeXZ(cols,rows);bowl.position.set(bp[0]+3.4,0,bp[1]+3.4);
+}
+
+/* ---- camera e interazione ---- */
+let th=.6,ph=1.0,rad=110;
+function setCam(){cam.position.set(rad*Math.sin(ph)*Math.sin(th),rad*Math.cos(ph)+8,rad*Math.sin(ph)*Math.cos(th));cam.lookAt(0,10,0)}
+function frame(){const ex=Math.max(view.cols*11,Math.ceil(view.items.length/view.cols)*11);rad=Math.min(300,Math.max(70,ex*1.35+30));setCam()}
+function size(){const w=wrap.clientWidth,h=wrap.clientHeight;if(!w||!h)return;ren.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+if(window.ResizeObserver)new ResizeObserver(size).observe(wrap);else addEventListener('resize',size);
+size();
+
+const ptr=new Map();let moved=0,pd=0;
+cv.addEventListener('pointerdown',e=>{cv.setPointerCapture(e.pointerId);ptr.set(e.pointerId,[e.clientX,e.clientY]);moved=0;if(ptr.size===2){const a=[...ptr.values()];pd=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1])}});
+cv.addEventListener('pointermove',e=>{
+  if(!ptr.has(e.pointerId))return;const o=ptr.get(e.pointerId);
+  if(ptr.size===1){th-=(e.clientX-o[0])*.006;ph=Math.min(1.45,Math.max(.15,ph-(e.clientY-o[1])*.006))}
+  ptr.set(e.pointerId,[e.clientX,e.clientY]);moved+=Math.abs(e.clientX-o[0])+Math.abs(e.clientY-o[1]);
+  if(ptr.size===2){const a=[...ptr.values()],d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);rad=Math.min(300,Math.max(30,rad*pd/d));pd=d}
+  setCam()});
+cv.addEventListener('pointerup',e=>{ptr.delete(e.pointerId);if(moved<6)pick(e)});
+cv.addEventListener('pointercancel',e=>ptr.delete(e.pointerId));
+cv.addEventListener('wheel',e=>{e.preventDefault();rad=Math.min(300,Math.max(30,rad*(1+e.deltaY*.001)));setCam()},{passive:false});
+
+const rc=new THREE.Raycaster(),mv=new THREE.Vector2();
+function pick(e){
+  const b=cv.getBoundingClientRect();mv.set((e.clientX-b.left)/b.width*2-1,-((e.clientY-b.top)/b.height*2-1));
+  rc.setFromCamera(mv,cam);const h=rc.intersectObjects(picks)[0];if(!h)return;
+  const u=h.object.userData;
+  if(u.cat){info.innerHTML=playing?'<b>Miao!</b> Non disturbare, sto lavorando.':'<b>Miao!</b> Faccio la guardia al palazzo più alto di questa bella vista: <b>'+tall.o.l+'</b>.';return}
+  const o=u.o;let s='<b>'+o.f+'</b><br>'+o.v.toLocaleString('it-IT')+' '+view.unit;
+  if(o.x)s+='<br>'+o.x;
+  if(o.parts)s+='<br>'+o.parts.map(p=>'<span style="color:'+p[2]+'">●</span> '+p[0]+' '+String(p[1]).replace('.',',')+'% (≈ '+Math.round(o.v*p[1]/100).toLocaleString('it-IT')+')').join(' · ');
+  info.innerHTML=s;
+}
+
+/* ---- controlli ---- */
+function setView(v){view=v;VIEWS.forEach(x=>x.btn.classList.toggle('on',x===v));$('note').textContent=v.note;grow=0;build();frame();info.textContent='Tocca un edificio per vedere i dettagli.'}
+VIEWS.forEach(v=>{const b=document.createElement('button');b.textContent=v.name;b.onclick=()=>setView(v);v.btn=b;$('views').appendChild(b)});
+function setScale(m){scaleMode=m;$('sq').classList.toggle('on',m==='sq');$('li').classList.toggle('on',m==='li');grow=0;build()}
+$('sq').onclick=()=>setScale('sq');$('li').onclick=()=>setScale('li');
+$('lab').onclick=e=>{showLab=!showLab;e.target.classList.toggle('on',showLab);labs.forEach(s=>s.visible=showLab&&!s.userData.dead)};
+
+/* ---- gatto distruttore: demolisce gli edifici e va a mangiare dalla ciotola ---- */
+const G=11,PLAY_L='🐾 Fai scendere Odetta a tuo rischio e pericolo';
+let playing=false,st='perch',pts=[],tm=0,tgt=null,node=[0,0],after=null,swatted=false,last=0,fa=.35,bl=[],debs=[];
+const deb=new THREE.Group(),ub=new THREE.BoxGeometry(1,1,1),dmat={};scene.add(deb);
+function rowsOf(v){return Math.ceil(v.items.length/v.cols)}
+function nodeXZ(a,b){return[(a-view.cols/2)*G,(b-rowsOf(view)/2)*G]}
+function clearDebris(){debs.forEach(d=>deb.remove(d.m));debs=[]}
+function face(a){let d=a-fa;d=Math.atan2(Math.sin(d),Math.cos(d));fa+=d*.2;cat.rotation.y=fa}
+function nextTarget(){return bl.filter(b=>!b.dead).sort((p,q)=>q.o.v-p.o.v)[0]}
+function goTo(n,cb){pts=[nodeXZ(node[0],n[1]),nodeXZ(n[0],n[1])];node=n;after=cb;st='walk'}
+function decide(){
+  const t=nextTarget();tgt=t;let best=null,bd=1e9;
+  [[0,0],[1,0],[0,1],[1,1]].forEach(d=>{const n=[t.c+d[0],t.r+d[1]],p=nodeXZ(n[0],n[1]),q=Math.hypot(p[0]-cat.position.x,p[1]-cat.position.z);if(q<bd){bd=q;best=n}});
+  goTo(best,()=>{st='swat';tm=0;swatted=false});
+}
+function destroy(b){
+  b.dead=true;b.g.visible=false;b.lab.visible=false;b.lab.userData.dead=true;
+  b.meshes.forEach(m=>{const i=picks.indexOf(m);if(i>-1)picks.splice(i,1)});
+  const sy=b.g.scale.y,s=3.5,dx=b.x-cat.position.x,dz=b.z-cat.position.z,dd=Math.hypot(dx,dz)||1;
+  b.parts.forEach(p=>{
+    const k=Math.max(1,Math.round(p.h/3.4)),sh=p.h/k;
+    if(!dmat[p.c])dmat[p.c]=new THREE.MeshLambertMaterial({color:p.c});
+    for(let kk=0;kk<k;kk++)for(let i=0;i<2;i++)for(let j=0;j<2;j++){
+      const m=new THREE.Mesh(ub,dmat[p.c]);
+      m.scale.set(s*.96,sh*.96*sy,s*.96);
+      m.position.set(b.x+(i-.5)*s,(p.y+(kk+.5)*sh)*sy,b.z+(j-.5)*s);
+      deb.add(m);
+      debs.push({m:m,hs:Math.max(sh*sy,s)*.5,rest:false,
+        vx:dx/dd*(8+Math.random()*10)+(i-.5)*6,vz:dz/dd*(8+Math.random()*10)+(j-.5)*6,vy:5+Math.random()*14,
+        wx:(Math.random()-.5)*8,wz:(Math.random()-.5)*8});
+    }
+  });
+}
+function startPlay(){
+  const t=nextTarget();if(!t)return;
+  playing=true;$('play').textContent='Ferma Odetta e ricostruisci la città dei dati aperti';$('play').classList.add('on');
+  cat.scale.setScalar(1.5);
+  info.innerHTML='Il gatto demolisce gli edifici dal più alto al più basso e dopo ogni demolizione va a mangiare dalla ciotola. «Ferma e ricostruisci» ripristina la vista (i dati non cambiano: è solo scena).';
+  node=[t.c+1,t.r+1];pts=[nodeXZ(node[0],node[1])];st='walk';after=()=>{st='swat';tm=0;tgt=t;swatted=false};
+}
+function stopPlay(r){
+  if(!playing&&st==='perch')return;
+  playing=false;st='perch';pts=[];after=null;fa=.35;
+  cat.scale.setScalar(1.15);cat.rotation.set(0,.35,0);parts.head.rotation.x=0;
+  const b=$('play');b.textContent=PLAY_L;b.classList.remove('on');
+  if(r){grow=0;build()}
+}
+$('play').onclick=()=>{playing?stopPlay(true):startPlay()};
+function step(t,dt){
+  if(st==='walk'){
+    const yT=Math.abs(Math.sin(t*.016))*.8;cat.position.y+=(yT-cat.position.y)*Math.min(1,dt*9);
+    const p=pts[0];
+    if(p){const dx=p[0]-cat.position.x,dz=p[1]-cat.position.z,d=Math.hypot(dx,dz),sp=20*dt;
+      if(d<=sp){cat.position.x=p[0];cat.position.z=p[1];pts.shift()}
+      else{cat.position.x+=dx/d*sp;cat.position.z+=dz/d*sp;face(Math.atan2(dx,dz))}}
+    if(!pts.length&&st==='walk'){const f=after;after=null;if(f)f()}
+  }else if(st==='swat'){
+    tm+=dt;face(Math.atan2(tgt.x-cat.position.x,tgt.z-cat.position.z));
+    const k=Math.min(1,tm/.6);cat.rotation.x=.55*Math.sin(k*Math.PI);cat.position.y=Math.sin(k*Math.PI)*1.2;
+    if(tm>.35&&!swatted){swatted=true;destroy(tgt)}
+    if(tm>1.1){cat.rotation.x=0;cat.position.y=0;goTo([view.cols,rowsOf(view)],()=>{st='eat';tm=0})}
+  }else if(st==='eat'){
+    tm+=dt;face(Math.PI/4);parts.head.rotation.x=.55+Math.sin(t/110)*.18;
+    if(tm>2.4){parts.head.rotation.x=0;
+      if(nextTarget())decide();
+      else{st='done';info.innerHTML='Il gatto ha fatto piazza pulita. «Ferma e ricostruisci» ripristina la città.'}}
+  }
+}
+
+/* ---- animazione ---- */
+function loop(t){
+  requestAnimationFrame(loop);
+  const dt=Math.min(.05,Math.max(0,(t-last)/1000));last=t;
+  if(grow<1)grow=Math.min(1,grow+.035);
+  const e=1-Math.pow(1-grow,3);
+  gs.forEach(g=>g.scale.y=Math.max(.001,e));
+  labs.forEach(s=>{s.position.y=s.userData.H*e+3});
+  if(!playing){if(tall)cat.position.set(tall.x,tall.H*e,tall.z)}else step(t,dt);
+  debs.forEach(d=>{
+    if(d.rest)return;const m=d.m;d.vy-=48*dt;
+    m.position.x+=d.vx*dt;m.position.y+=d.vy*dt;m.position.z+=d.vz*dt;m.rotation.x+=d.wx*dt;m.rotation.z+=d.wz*dt;
+    if(m.position.y<d.hs){m.position.y=d.hs;d.vy*=-.3;d.vx*=.7;d.vz*=.7;d.wx*=.6;d.wz*=.6;
+      if(Math.abs(d.vy)<3){d.rest=true;const q=Math.PI/2;m.rotation.x=Math.round(m.rotation.x/q)*q;m.rotation.z=Math.round(m.rotation.z/q)*q}}
+  });
+  parts.tail.rotation.z=Math.sin(t/(st==='walk'?160:350))*.45;parts.head.rotation.z=Math.sin(t/900)*.06;
+  ren.render(scene,cam);
+}
+setView(VIEWS[0]);
+requestAnimationFrame(loop);
+}
+if(window.THREE)start();
+else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';s.onload=start;document.head.appendChild(s)}
+})();
+</script>
+</section>
+<!-- ===== FINE BLOCCO ===== -->
+	
 	
 <!-- CSM PER DISTRETTO -->
 <div class="section-head">
@@ -1191,7 +1520,7 @@ else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.co
     <div class="chart-wrap" style="height:240px">
       <canvas id="suicidiChart"></canvas>
     </div>
-    <div style="margin-top:16px;padding:12px;background:rgba(217,79,79,0.07);border:1px solid rgba(217,79,79,0.2);border-radius:2px">
+    <div style="margin-top:16px;padding:12px;background:#fff;border:1px solid var(--ink);border-radius:2px">
       <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--danger);margin-bottom:6px">DATO CRITICO</div>
       <div style="font-size:12px;color:rgba(10,10,10,0.8);line-height:1.5">Nel 2024 solo <strong style="color:var(--text)">7 delle 35 persone</strong> decedute per suicidio erano in carico al DSM — il 20%. Gli altri <strong style="color:var(--text)">80% erano invisibili al sistema</strong> di cura.</div>
     </div>
@@ -1212,7 +1541,7 @@ else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.co
         <div style="font-size:11px;color:var(--muted);margin-top:2px">Ricoveri NPI da tentato suicidio<br>o autolesionismo · dato naz.</div>
       </div>
     </div>
-    <div style="margin-top:12px;padding:10px 12px;background:rgba(201,95,58,0.08);border-left:3px solid var(--rust)">
+    <div style="margin-top:12px;padding:10px 12px;background:#fff;border-left:3px solid var(--ink)">
       <div style="font-size:11px;color:rgba(10,10,10,0.75);line-height:1.5">Carcere di Parma: <strong style="color:var(--text)">3 suicidi nel 2024</strong>, tasso 15× superiore alla popolazione generale. Autolesionismo in istituto: <strong style="color:var(--text)">20,3 atti ogni 100 detenuti</strong> (+24% su 2023).</div>
     </div>
   </div>
@@ -1263,16 +1592,16 @@ else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.co
       <canvas id="entiChart"></canvas>
     </div>
     <div style="margin-top:16px;display:flex;flex-direction:column;gap:8px">
-      <div style="padding:8px 12px;background:var(--surface2);border-left:3px solid var(--danger);font-size:11px;line-height:1.4">
+      <div style="padding:8px 12px;background:var(--surface2);border-left:3px solid var(--ink);font-size:11px;line-height:1.4">
         <strong style="color:var(--text)">Carcere Parma:</strong> <span style="color:var(--muted)">3 suicidi 2024. Tasso disagio psichico detenuti: 15× pop. generale. Antigone: 2,5 tentati suicidi ogni 100 detenuti.</span>
       </div>
-      <div style="padding:8px 12px;background:var(--surface2);border-left:3px solid var(--amber);font-size:11px;line-height:1.4">
+      <div style="padding:8px 12px;background:var(--surface2);border-left:3px solid var(--ink);font-size:11px;line-height:1.4">
         <strong style="color:var(--text)">Servizi sociali:</strong> <span style="color:var(--muted)">Segnalazioni da FdO, scuole, terzo settore al polo territoriale. Integrazione con Centro Antiviolenza per donne con disagio psichico.</span>
       </div>
-      <div style="padding:8px 12px;background:var(--surface2);border-left:3px solid var(--sage);font-size:11px;line-height:1.4">
+      <div style="padding:8px 12px;background:var(--surface2);border-left:3px solid var(--ink);font-size:11px;line-height:1.4">
         <strong style="color:var(--text)">MMG (medici base):</strong> <span style="color:var(--muted)">Primo filtro per accesso al CSM. Canale di intercettazione precoce: 70% dei nuovi utenti DSM arriva su invio del medico di famiglia.</span>
       </div>
-      <div style="padding:8px 12px;background:var(--surface2);border-left:3px solid var(--violet);font-size:11px;line-height:1.4">
+      <div style="padding:8px 12px;background:var(--surface2);border-left:3px solid var(--ink);font-size:11px;line-height:1.4">
         <strong style="color:var(--text)">Pronto Soccorso:</strong> <span style="color:var(--muted)">1.780 consulenze 2024 (+7% su 2023). Il PS è il punto di accesso non programmato più utilizzato per crisi psichiatrica acuta in provincia.</span>
       </div>
     </div>
@@ -1333,7 +1662,7 @@ else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.co
         <div style="font-size:10px;color:var(--muted);margin-top:3px">Operatori sanitari<br>in burnout<br>(FADOI 2023)</div>
       </div>
     </div>
-    <div style="margin-top:14px;padding:10px 12px;background:rgba(232,168,56,0.07);border:1px solid rgba(232,168,56,0.2);font-size:11px;color:rgba(10,10,10,0.75);line-height:1.5">
+    <div style="margin-top:14px;padding:10px 12px;background:#fff;border:1px solid var(--ink);font-size:11px;color:rgba(10,10,10,0.75);line-height:1.5">
       <strong style="color:var(--text)">Nota Parma:</strong> Il disagio lavorativo non ha un canale diretto verso il CSM — passa attraverso il medico di base o l'accesso autonomo. Dato non tracciato separatamente nei report DAISM-DP. <em style="color:var(--amber)">Gap di rilevazione prioritario per l'Osservatorio.</em>
     </div>
   </div>
@@ -1371,32 +1700,57 @@ else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.co
   <div class="section-rule"></div>
 </div>
 
-<div class="card" style="border-left:3px solid var(--amber)">
+<div class="card" style="border-left:3px solid var(--ink)">
   <div class="card-title">Log cronistico 2023–2025 · episodi rilevanti per salute mentale in provincia</div>
   <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;margin-top:4px" id="cronacaGrid">
     <!-- injected by JS -->
   </div>
-  <div style="margin-top:20px;padding:14px;background:rgba(232,168,56,0.06);border:1px solid rgba(232,168,56,0.18);border-radius:1px">
+  <div style="margin-top:20px;padding:14px;background:#fff;border:1px solid var(--ink);border-radius:1px">
     <div style="font-family:var(--mono);font-size:9px;letter-spacing:2px;color:var(--amber);margin-bottom:8px">NOTA METODOLOGICA — SOCIAL LISTENING</div>
     <div style="font-size:12px;color:rgba(10,10,10,0.7);line-height:1.6">Il monitoraggio sistematico della cronaca locale (ParmaToday, Gazzetta di Parma, La Repubblica Parma) e dei social (gruppi Facebook locali, X/Twitter, TikTok) è un canale dati <strong style="color:var(--text)">non ancora strutturato</strong> in nessun osservatorio italiano di salute mentale. L'Osservatorio potrebbe istituire un <strong style="color:var(--text)">pannello di social listening</strong> trimestrale basato su keyword analysis (disagio, suicidio, aiuto, depressione + tag geografici Parma) e sentiment analysis AI — generando il <strong style="color:var(--text)">primo dataset pubblico</strong> su segnali di crisi non mediati dal sistema sanitario.</div>
   </div>
 </div>
 
+<!-- BIBLIOGRAFIA -->
+<section class="refs">
+<div class="section-head">
+  <span class="section-num">11</span>
+  <h2 class="section-title">Bibliografia essenziale</h2>
+  <div class="section-rule"></div>
+</div>
+<ol class="refs-list">
+    <li style="--c:var(--amber)">Monaco, F. (2026). Ethical Imaginaries of Geospatial Artificial Intelligence: A sociotechnical approach and open spatial data global policy. In H. Rahman (Ed.), <i>The Ethical Landscape of AI: Global Issues and Solutions</i>. IGI Global Scientific Publishing. <a href="https://doi.org/10.4018/979-8-3373-2597-2">https://doi.org/10.4018/979-8-3373-2597-2</a></li>
+    <li style="--c:var(--rust)">Monaco, F., Georgiadis, E., Chatsiou, K., &amp; Bonacaro, A. (2023). Understanding chronic pain in the ubiquitous community: the role of open data. <i>Frontiers in Pain Research, 4</i>, 1208513. <a href="https://doi.org/10.3389/fpain.2023.1208513">https://doi.org/10.3389/fpain.2023.1208513</a></li>
+    <li style="--c:var(--sage)">Monaco, F., Sarli, L., Ceccato, E., Masuzzo, P., De Simone, R., Minardi, E., Giorgi, P., Ghezzo, A., &amp; Bonacaro, A. (2023). Could the COVID-19 open data strategy be adapted to address other global health threats effectively? A bibliometric analysis of the literature. <i>The Malaysian Journal of Nursing (MJN), 15</i>(1), 152–160. <a href="https://doi.org/10.31674/mjn.2023.v15i01.017">https://doi.org/10.31674/mjn.2023.v15i01.017</a></li>
+    <li style="--c:var(--sky)">Monaco, F., Del Mastro, A., Eremchenko, E., &amp; Nelson, A. B. (2022). <i>Digital Health Earth for COVID-19: Simulating pandemic emergency plan by open data from space applications</i> [Conference presentation, Paper IAC-22-D5.2.11, x70990]. 73rd International Astronautical Congress (IAC), Paris, France. International Astronautical Federation.</li>
+    <li style="--c:var(--violet)">Del Mastro, A., Monaco, F., Eremchenko, E., &amp; Nelson, A. (2021). Digital Health Earth: towards a global healthcare management geolocating human health condition by means of space technology. <i>Geocontext (Геоконтекст), 8</i>(1), 52–71. <a href="https://geo-context.org/index.php/geocontext/article/view/54">https://geo-context.org/index.php/geocontext/article/view/54</a></li>
+</ol>
+<p class="refs-site">Altri lavori, CV e pubblicazioni: <a href="https://federicomonaco.github.io" target="_blank" rel="noopener">federicomonaco.github.io</a></p>
+</section>
+
 <!-- FOOTER -->
 <footer>
   <div class="footer-left">"Esiste anche uno stigma tecnologico. 
     <br>I dati invisibili sono il problema che vogliamo rendere visibile."<br>
-  Federico Monaco PhD</div>
+  Federico Monaco PhD
+  <br>
+  Osservatorio Dati Aperti Salute Mentale · Provincia di Parma
+   <br>
+   
+		Leggi l'intervista sul concetto di "stigma tecnologico" su <a href="https://www.sociale.it/news/stigma-tecnologico-quando-i-dati-sulla-salute-mentale-non-ci-sono-o-arrivano-tardi/">www.sociale.it</a>
+																		  <br>
+																		  <br>
+																	   </div>
   <div class="footer-right">
-    Osservatorio Dati Aperti Salute Mentale · Provincia di Parma<br>
-    <center>
-			      <p xmlns:cc="http://creativecommons.org/ns#" >Il progetto ODASMPR realizzato da Federico Monaco Ph.D. è un'opera intellettuale rilasciata e distribuita con licenza
+   
+																	    <center>
+			      <p xmlns:cc="http://creativecommons.org/ns#" >Il progetto ODASMPR è una iniziativa di Federico Monaco Ph.D. ed è un'opera intellettuale rilasciata e distribuita con licenza
 			      <br>
 			      <a href="http://creativecommons.org/licenses/by-nc-sa/4.0/?ref=chooser-v1" target="_blank" rel="license noopener noreferrer" style="display:inline-block;">CC BY-NC-SA 4.0<img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/cc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/by.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/nc.svg?ref=chooser-v1"><img style="height:22px!important;margin-left:3px;vertical-align:text-bottom;" src="https://mirrors.creativecommons.org/presskit/icons/sa.svg?ref=chooser-v1"></a></p>   		
 						Realizzato con <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-heart" viewBox="0 0 16 16">
   <path d="m8 2.748-.717-.737C5.6.281 2.514.878 1.4 3.053c-.523 1.023-.641 2.5.314 4.385.92 1.815 2.834 3.989 6.286 6.357 3.452-2.368 5.365-4.542 6.286-6.357.955-1.886.838-3.362.314-4.385C13.486.878 10.4.28 8.717 2.01L8 2.748zM8 15C-7.333 4.868 3.279-3.04 7.824 1.143c.06.055.119.112.176.171a3.12 3.12 0 0 1 .176-.17C12.72-3.042 23.333 4.867 8 15z"/>
 </svg>
- a fini sperimentali, di divulgazione e di ricerca
+ a fini sperimentali, di divulgazione e di ricerca per un mondo più felice.
 						</ul>
 					</p>
     <br>
@@ -1407,13 +1761,13 @@ else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.co
 
 <script>
 // ─── GLOBALS ───
-const amber   = '#b8740a';
-const rust    = '#c0492b';
-const sage    = '#2f8f5f';
-const sky     = '#1f7fc4';
-const violet  = '#6f55b0';
-const danger  = '#c62d2d';
-const muted   = '#5b6470';
+const amber   = '#d9480f';
+const rust    = '#c92a2a';
+const sage    = '#0e7490';
+const sky     = '#5a79c8';
+const violet  = '#3c339a';
+const danger  = '#c01048';
+const muted   = '#555555';
 const border  = '#d4d4d4';
 const text    = '#0a0a0a';
 
@@ -1527,7 +1881,7 @@ new Chart(document.getElementById('trendChart'), {
       {
         label: 'Psichiatria adulti (SMA)',
         data: [14820, 15340, 17060, 17418, 17634],
-        backgroundColor: `rgba(232,168,56,0.25)`,
+        backgroundColor: `rgba(217,72,15,0.25)`,
         borderColor: amber,
         borderWidth: 1.5,
         borderRadius: 2,
@@ -1535,7 +1889,7 @@ new Chart(document.getElementById('trendChart'), {
       {
         label: 'Dipendenze (DP)',
         data: [3200, 3380, 3510, 3620, 3780],
-        backgroundColor: `rgba(79,168,122,0.2)`,
+        backgroundColor: `rgba(14,116,144,0.2)`,
         borderColor: sage,
         borderWidth: 1.5,
         borderRadius: 2,
@@ -1544,7 +1898,7 @@ new Chart(document.getElementById('trendChart'), {
   },
   options: {
     responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { position: 'top', labels: { color: muted, boxWidth: 10, padding: 16 } }, tooltip: { backgroundColor: '#ffffff', borderColor: border, borderWidth: 1 } },
+    plugins: { legend: { position: 'top', labels: { color: muted, boxWidth: 10, padding: 16 } }, tooltip: { backgroundColor: '#ffffff', borderColor: '#0a0a0a', borderWidth: 1 } },
     scales: {
       x: { grid: { color: border }, ticks: { color: muted } },
       y: { grid: { color: border }, ticks: { color: muted }, beginAtZero: false, min: 12000 }
@@ -1558,13 +1912,13 @@ new Chart(document.getElementById('genderChart'), {
   data: {
     labels: ['DCA', 'Disturbi depressivi', 'Dist. personalità', 'Schizofrenia', 'Disturbo bipolare', 'Uso sostanze'],
     datasets: [
-      { label: 'Donne %', data: [94, 66.7, 58, 38, 49, 32], backgroundColor: `rgba(139,114,190,0.6)`, borderColor: violet, borderWidth: 1, borderRadius: 2 },
-      { label: 'Uomini %', data: [6, 33.3, 42, 62, 51, 68], backgroundColor: `rgba(74,159,212,0.4)`, borderColor: sky, borderWidth: 1, borderRadius: 2 }
+      { label: 'Donne %', data: [94, 66.7, 58, 38, 49, 32], backgroundColor: `rgba(60,51,154,0.6)`, borderColor: violet, borderWidth: 1, borderRadius: 2 },
+      { label: 'Uomini %', data: [6, 33.3, 42, 62, 51, 68], backgroundColor: `rgba(90,121,200,0.4)`, borderColor: sky, borderWidth: 1, borderRadius: 2 }
     ]
   },
   options: {
     responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#ffffff', borderColor: border, borderWidth: 1 } },
+    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#ffffff', borderColor: '#0a0a0a', borderWidth: 1 } },
     scales: {
       x: { stacked: true, grid: { display: false }, ticks: { color: muted, maxRotation: 35 } },
       y: { stacked: true, grid: { color: border }, ticks: { color: muted }, max: 100 }
@@ -1589,7 +1943,7 @@ new Chart(document.getElementById('etaChart'), {
   },
   options: {
     responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#ffffff', borderColor: border, borderWidth: 1 } },
+    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#ffffff', borderColor: '#0a0a0a', borderWidth: 1 } },
     scales: {
       x: { grid: { display: false }, ticks: { color: text } },
       y: { grid: { color: border }, ticks: { color: muted }, max: 50, title: { display: true, text: 'anni', color: muted } }
@@ -1615,7 +1969,7 @@ new Chart(document.getElementById('hospChart'), {
     cutout: '68%',
     plugins: {
       legend: { position: 'bottom', labels: { color: muted, padding: 20, boxWidth: 10 } },
-      tooltip: { backgroundColor: '#ffffff', borderColor: border, borderWidth: 1 }
+      tooltip: { backgroundColor: '#ffffff', borderColor: '#0a0a0a', borderWidth: 1 }
     }
   }
 });
@@ -1635,7 +1989,7 @@ new Chart(document.getElementById('reteChart'), {
   },
   options: {
     responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#ffffff', borderColor: border, borderWidth: 1 } },
+    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#ffffff', borderColor: '#0a0a0a', borderWidth: 1 } },
     scales: {
       x: { grid: { display: false }, ticks: { color: muted, maxRotation: 0 } },
       y: { grid: { color: border }, ticks: { color: muted }, beginAtZero: true }
@@ -1661,7 +2015,7 @@ new Chart(document.getElementById('auditChart'), {
     cutout: '62%',
     plugins: {
       legend: { display: false },
-      tooltip: { backgroundColor: '#ffffff', borderColor: border, borderWidth: 1,
+      tooltip: { backgroundColor: '#ffffff', borderColor: '#0a0a0a', borderWidth: 1,
         callbacks: { label: ctx => ` ${ctx.label}: ${ctx.parsed} fonti` }
       }
     }
@@ -1694,7 +2048,7 @@ new Chart(document.getElementById('fundingChart'), {
     responsive: true, maintainAspectRatio: false,
     plugins: {
       legend: { position: 'top', labels: { color: muted, boxWidth: 10, padding: 12 } },
-      tooltip: { backgroundColor: '#ffffff', borderColor: border, borderWidth: 1,
+      tooltip: { backgroundColor: '#ffffff', borderColor: '#0a0a0a', borderWidth: 1,
         callbacks: { label: ctx => ` €${ctx.parsed.y.toLocaleString('it-IT')}` }
       }
     },
@@ -1740,7 +2094,7 @@ new Chart(document.getElementById('suicidiChart'), {
   },
   options: {
     responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { position: 'top', labels: { color: muted, boxWidth: 10, padding: 14 } }, tooltip: { backgroundColor: '#ffffff', borderColor: border, borderWidth: 1 } },
+    plugins: { legend: { position: 'top', labels: { color: muted, boxWidth: 10, padding: 14 } }, tooltip: { backgroundColor: '#ffffff', borderColor: '#0a0a0a', borderWidth: 1 } },
     scales: {
       x: { grid: { color: border }, ticks: { color: muted } },
       y: { grid: { color: border }, ticks: { color: muted }, min: 0, max: 50 }
@@ -1763,7 +2117,7 @@ new Chart(document.getElementById('autolesChart'), {
   },
   options: {
     responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#ffffff', borderColor: border, borderWidth: 1 } },
+    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#ffffff', borderColor: '#0a0a0a', borderWidth: 1 } },
     scales: {
       x: { grid: { display: false }, ticks: { color: muted, maxRotation: 0, font: { size: 9 } } },
       y: { grid: { color: border }, ticks: { color: muted }, beginAtZero: true }
@@ -1787,7 +2141,7 @@ new Chart(document.getElementById('entiChart'), {
     cutout: '60%',
     plugins: {
       legend: { position: 'bottom', labels: { color: muted, padding: 10, boxWidth: 8, font: { size: 10 } } },
-      tooltip: { backgroundColor: '#ffffff', borderColor: border, borderWidth: 1,
+      tooltip: { backgroundColor: '#ffffff', borderColor: '#0a0a0a', borderWidth: 1,
         callbacks: { label: ctx => ` ${ctx.label}: ~${ctx.parsed}%` }
       }
     }
@@ -1806,7 +2160,7 @@ new Chart(document.getElementById('lavoroChart'), {
   },
   options: {
     responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { position: 'top', labels: { color: muted, boxWidth: 10, padding: 12, font: { size: 10 } } }, tooltip: { backgroundColor: '#ffffff', borderColor: border, borderWidth: 1 } },
+    plugins: { legend: { position: 'top', labels: { color: muted, boxWidth: 10, padding: 12, font: { size: 10 } } }, tooltip: { backgroundColor: '#ffffff', borderColor: '#0a0a0a', borderWidth: 1 } },
     scales: {
       x: { grid: { display: false }, ticks: { color: muted } },
       y: { grid: { color: border }, ticks: { color: muted }, beginAtZero: true }
@@ -1831,7 +2185,7 @@ new Chart(document.getElementById('socialChart'), {
   },
   options: {
     responsive: true, maintainAspectRatio: false,
-    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#ffffff', borderColor: border, borderWidth: 1 } },
+    plugins: { legend: { display: false }, tooltip: { backgroundColor: '#ffffff', borderColor: '#0a0a0a', borderWidth: 1 } },
     scales: {
       r: {
         grid: { color: border },
@@ -1859,7 +2213,7 @@ const cronacaEvents = [
 const grid = document.getElementById('cronacaGrid');
 cronacaEvents.forEach((e, i) => {
   const div = document.createElement('div');
-  div.style.cssText = `padding:14px;background:var(--surface2);border:1px solid var(--border);border-top:2px solid ${e.color};animation:fadeUp 0.5s ease both;animation-delay:${i*0.07}s`;
+  div.style.cssText = `padding:14px;background:#fff;border:1px solid var(--ink);border-top:2px solid var(--ink);animation:fadeUp 0.5s ease both;animation-delay:${i*0.07}s`;
   div.innerHTML = `
     <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
       <span style="font-family:var(--mono);font-size:9px;letter-spacing:1.5px;color:${e.color};text-transform:uppercase">${e.tipo}</span>
@@ -1876,26 +2230,41 @@ document.querySelectorAll('.card').forEach((card, i) => {
 </script>
 <script>
 (function(){
-var cv=document.getElementById('net'),x=cv.getContext('2d'),W=0,H=0,N=[],m={x:-999,y:-999},
- L=['salute mentale','open data','Parma','CSM','prevenzione','territorio','giovani','dati invisibili'],
+var cv=document.getElementById('net'),x=cv.getContext('2d'),W=0,H=0,N=[],words=[],m={x:-999,y:-999},
+ WC=['#d9480f','#c92a2a','#0e7490','#5a79c8','#3c339a'],
  still=matchMedia('(prefers-reduced-motion:reduce)').matches,dpr=Math.min(devicePixelRatio||1,2);
+function vocab(){
+  var t=(document.querySelector('main')||document.body).innerText||'',
+  stop=new Set('che non per una con del della delle dei degli nel nella nelle sono anche come più dati dato questo questa questi queste sulla sulle sugli alle agli dalla dalle dagli tra fra loro essere stato stati stata state fonte fonti anno anni solo ogni tutti tutto tutte altri altre altro altra molto quando dove cosa quali quale suo sua suoi sue ancora oltre dopo prima durante verso senza sopra sotto mentre perché poi già nei negli'.split(' ')),
+  seen={},out=[];
+  (t.match(/[A-Za-zÀ-ÿ][A-Za-zÀ-ÿ'’-]{4,15}/g)||[]).forEach(function(w){w=w.toLowerCase();if(!stop.has(w)&&!seen[w]){seen[w]=1;out.push(w)}});
+  return out;
+}
+function pickWord(){return words.length?words[Math.floor(Math.random()*words.length)]:'dati'}
 function size(){
   if(W&&innerWidth===W&&Math.abs(innerHeight-H)<150)return;
   W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0);
-  N=[];var n=Math.min(110,Math.round(W*H/20000));
-  for(var i=0;i<n;i++)N.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.3,vy:(Math.random()-.5)*.3,l:i<L.length?L[i]:null});
+  words=vocab();N=[];
+  var n=Math.min(170,Math.round(W*H/12500)),k=Math.round(n*.22);
+  for(var i=0;i<n;i++){var hub=Math.random()<.1;
+    N.push({x:Math.random()*W,y:Math.random()*H,vx:(Math.random()-.5)*.32,vy:(Math.random()-.5)*.32,
+      hub:hub,r:hub?4.2:2,l:i<k?pickWord():null,wc:WC[i%WC.length]});}
 }
 size();addEventListener('resize',size);
 addEventListener('mousemove',function(e){m.x=e.clientX;m.y=e.clientY},{passive:true});
+if(!still)setInterval(function(){var L=N.filter(function(a){return a.l});if(L.length)L[Math.floor(Math.random()*L.length)].l=pickWord()},2200);
 function draw(){
   x.clearRect(0,0,W,H);
   N.forEach(function(a){a.x+=a.vx;a.y+=a.vy;if(a.x<0||a.x>W)a.vx*=-1;if(a.y<0||a.y>H)a.vy*=-1;
-    var dx=m.x-a.x,dy=m.y-a.y,d=Math.hypot(dx,dy);if(d<160&&d>1){a.x+=dx/d*.6;a.y+=dy/d*.6}});
-  for(var i=0;i<N.length;i++)for(var j=i+1;j<N.length;j++){
-    var d=Math.hypot(N[i].x-N[j].x,N[i].y-N[j].y);
-    if(d<130){x.strokeStyle='rgba(10,10,10,'+(1-d/130)*.2+')';x.beginPath();x.moveTo(N[i].x,N[i].y);x.lineTo(N[j].x,N[j].y);x.stroke()}}
-  N.forEach(function(a){x.fillStyle=a.l?'#b3261e':'rgba(10,10,10,.7)';x.beginPath();x.arc(a.x,a.y,a.l?3.5:2,0,7);x.fill();
-    if(a.l){x.font="12px 'JetBrains Mono',monospace";x.fillStyle='rgba(10,10,10,.55)';x.fillText(a.l,a.x+7,a.y+4)}});
+    var dx=m.x-a.x,dy=m.y-a.y,d=Math.hypot(dx,dy);if(d<170&&d>1){a.x+=dx/d*.6;a.y+=dy/d*.6}});
+  x.lineWidth=1;
+  for(var i=0;i<N.length;i++){var A=N[i];for(var j=i+1;j<N.length;j++){var B=N[j],R=(A.hub||B.hub)?190:130,
+    dx=A.x-B.x,dy=A.y-B.y,q=dx*dx+dy*dy;
+    if(q<R*R){var d=Math.sqrt(q);x.strokeStyle='rgba(10,10,10,'+(1-d/R)*((A.hub||B.hub)?.3:.17)+')';x.beginPath();x.moveTo(A.x,A.y);x.lineTo(B.x,B.y);x.stroke()}}
+    var mx=m.x-A.x,my=m.y-A.y,md=Math.hypot(mx,my);
+    if(md<150){x.strokeStyle='rgba(10,10,10,'+(1-md/150)*.5+')';x.beginPath();x.moveTo(A.x,A.y);x.lineTo(m.x,m.y);x.stroke()}}
+  N.forEach(function(a){x.fillStyle=a.hub?'rgba(10,10,10,.9)':'rgba(10,10,10,.55)';x.beginPath();x.arc(a.x,a.y,a.l?Math.max(a.r,3.5):a.r,0,7);x.fill();
+    if(a.l){x.font="600 11px 'JetBrains Mono',monospace";x.fillStyle=a.wc;x.fillText(a.l,a.x+7,a.y+4)}});
   if(!still)requestAnimationFrame(draw);
 }
 draw();
