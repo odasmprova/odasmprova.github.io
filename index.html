@@ -1294,7 +1294,7 @@ $('sq').onclick=()=>setScale('sq');$('li').onclick=()=>setScale('li');
 $('lab').onclick=e=>{showLab=!showLab;e.target.classList.toggle('on',showLab);labs.forEach(s=>s.visible=showLab&&!s.userData.dead)};
 
 /* ---- gatto distruttore: demolisce gli edifici e va a mangiare dalla ciotola ---- */
-const G=11,PLAY_L='🐾 Fai scendere Odetta a tuo rischio e pericolo';
+const G=11,PLAY_L='🐾 Fai ancora scendere Odetta a tuo rischio e pericolo';
 let playing=false,st='perch',pts=[],tm=0,tgt=null,node=[0,0],after=null,swatted=false,last=0,fa=.35,bl=[],debs=[];
 const deb=new THREE.Group(),ub=new THREE.BoxGeometry(1,1,1),dmat={};scene.add(deb);
 function rowsOf(v){return Math.ceil(v.items.length/v.cols)}
@@ -1679,7 +1679,7 @@ else{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.co
       </div>
       <div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)">
         <div style="font-family:var(--mono);font-size:18px;font-weight:500;color:var(--danger);min-width:48px">55%</div>
-        <div style="font-size:11px;color:var(--muted);line-height:1.3">Genitori estremamente preoccupati per salute mentale degli adolescenti. Il 44% indica i social come principale fattore negativo.</div>
+        <div style="font-size:11px;color:var(--muted);line-height:1.3">Opinione dei genitori circa la salute mentale dei figli adolescenti. Il 44% indica i social come principale fattore negativo.</div>
       </div>
       <div style="display:flex;align-items:center;gap:12px;padding:8px 0;border-bottom:1px solid var(--border)">
         <div style="font-family:var(--mono);font-size:18px;font-weight:500;color:var(--amber);min-width:48px">45%</div>
